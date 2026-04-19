@@ -1,0 +1,28 @@
+room_types:
+  veg:
+    temp_f:      { min: 72, max: 82, critical_min: 60, critical_max: 95 }
+    rh_pct:      { min: 50, max: 70, critical_min: 30, critical_max: 85 }
+    co2_ppm:     { min: 800, max: 1500, critical_max: 2000 }
+    vpd_kpa:     { min: 0.8, max: 1.2 }
+    light_ppfd:  { min: 200, max: 600 }
+
+  flower:
+    temp_f:      { min: 68, max: 80, critical_min: 55, critical_max: 95 }
+    rh_pct:      { min: 40, max: 60, critical_min: 25, critical_max: 75 }
+    co2_ppm:     { min: 1000, max: 1500, critical_max: 2000 }
+    vpd_kpa:     { min: 1.0, max: 1.5 }
+    light_ppfd:  { min: 400, max: 1000 }
+
+  dry:
+    temp_f:      { min: 60, max: 70 }
+    rh_pct:      { min: 55, max: 65, critical_max: 70 }
+
+  cure:
+    temp_f:      { min: 60, max: 70 }
+    rh_pct:      { min: 58, max: 65 }
+
+  clone:
+    temp_f:      { min: 72, max: 82 }
+    rh_pct:      { min: 65, max: 80 }
+    co2_ppm:     { min: 600, max: 1200, critical_max: 2000 }
+    vpd_kpa:     { min: 0.4, max: 0.8 }

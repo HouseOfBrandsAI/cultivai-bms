@@ -1,0 +1,12 @@
+broker:
+  host: "localhost"
+  port: 1883
+  username: ""
+  password: ""
+  keepalive: 60
+
+qos:
+  telemetry: 0
+  alarms: 1
+  commands: 1
+  heartbeat: 0

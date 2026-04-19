@@ -1,0 +1,36 @@
+facility_id: "facility-001"
+driver: "trolmaster"  # "trolmaster" | "native" | "emulator_trolmaster" | "emulator_native"
+poll_interval_seconds: 10
+heartbeat_interval_seconds: 30
+
+rooms:
+  - id: "veg-1"
+    name: "Vegetation Room 1"
+    type: "veg"
+    trolmaster_ip: "192.168.1.100"
+    temp_target_f: 78.0
+    rh_target_pct: 60.0
+    co2_target_ppm: 1200
+
+  - id: "flower-1a"
+    name: "Flowering Room 1A"
+    type: "flower"
+    trolmaster_ip: "192.168.1.101"
+    temp_target_f: 76.0
+    rh_target_pct: 55.0
+    co2_target_ppm: 1100
+
+  - id: "flower-1b"
+    name: "Flowering Room 1B"
+    type: "flower"
+    trolmaster_ip: "192.168.1.102"
+    temp_target_f: 74.0
+    rh_target_pct: 50.0
+    co2_target_ppm: 1000
+
+  - id: "dry-1"
+    name: "Dry Room 1"
+    type: "dry"
+    trolmaster_ip: "192.168.1.103"
+    temp_target_f: 65.0
+    rh_target_pct: 60.0
