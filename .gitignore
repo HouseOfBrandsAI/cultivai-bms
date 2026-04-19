@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+venv/
+*.egg-info/
+dist/
+build/
+.vscode/
+config/local.yaml
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
