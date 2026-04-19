@@ -12,7 +12,7 @@ from emulator.vpd import calculate_vpd
 
 
 def _run(coro):
-    return asyncio.get_event_loop().run_until_complete(coro)
+    return asyncio.new_event_loop().run_until_complete(coro)
 
 
 @pytest.fixture
@@ -28,9 +28,9 @@ def facility_config():
 
 
 def test_vpd_known_values():
-    # Sanity: 78°F / 60% RH → ~1.04 kPa (standard grow target).
+    # Sanity: 78°F / 60% RH → ~1.31 kPa via Magnus/Tetens (air VPD, no leaf offset).
     vpd = calculate_vpd(78.0, 60.0)
-    assert 0.9 < vpd < 1.2
+    assert 1.2 < vpd < 1.4
 
 
 def test_vpd_cannot_be_negative():
@@ -46,7 +46,7 @@ def test_vpd_rises_as_rh_drops():
 def test_virtual_trolmaster_readings_in_range(facility_config):
     driver = VirtualTrolmasterDriver(facility_config)
     for _ in range(20):
-        r = asyncio.get_event_loop().run_until_complete(driver.read_sensors("veg-1"))
+        r = _run(driver.read_sensors("veg-1"))
         assert 60.0 <= r.temp_f <= 95.0
         assert 15.0 <= r.rh_pct <= 95.0
         assert 400 <= r.co2_ppm <= 2200
