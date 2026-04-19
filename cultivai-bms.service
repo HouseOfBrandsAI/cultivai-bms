@@ -1,0 +1,16 @@
+[Unit]
+Description=CultivAI BMS — Building Management System
+After=network.target mosquitto.service
+Wants=mosquitto.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/cultivai-bms
+ExecStart=/opt/cultivai-bms/venv/bin/python main.py
+Restart=always
+RestartSec=10
+Environment=FACILITY_CONFIG=/opt/cultivai-bms/config/facility.yaml
+
+[Install]
+WantedBy=multi-user.target
